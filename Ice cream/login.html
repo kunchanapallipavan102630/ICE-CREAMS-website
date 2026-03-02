@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - FrostAI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* FULL BACKGROUND SLIDESHOW */
+.background-slider{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-2;
+}
+
+.slide-track{
+display:flex;
+width:calc(500px * 8);
+height:100%;
+animation:scroll 30s linear infinite;
+}
+
+.slide-track img{
+width:500px;
+height:100vh;
+object-fit:cover;
+}
+
+@keyframes scroll{
+0%{transform:translateX(0);}
+100%{transform:translateX(-50%);}
+}
+
+/* Lighting overlay */
+.overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(
+45deg,
+rgba(255,216,77,0.4),
+rgba(168,85,247,0.5)
+);
+z-index:-1;
+}
+
+/* LOGIN CARD */
+.login-card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(18px);
+padding:50px;
+border-radius:25px;
+width:380px;
+box-shadow:0 20px 50px rgba(0,0,0,0.3);
+color:white;
+}
+
+.login-card h2{
+text-align:center;
+margin-bottom:30px;
+font-weight:700;
+}
+
+.input-group{
+margin-bottom:20px;
+}
+
+.input-group label{
+display:block;
+margin-bottom:6px;
+font-size:14px;
+}
+
+.input-group input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:none;
+outline:none;
+background:rgba(255,255,255,0.3);
+color:white;
+}
+
+.input-group input::placeholder{
+color:#eee;
+}
+
+.login-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#ffd84d,#a855f7);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+.login-btn:hover{
+transform:translateY(-4px);
+box-shadow:0 15px 35px rgba(168,85,247,0.6);
+}
+
+.extra-links{
+margin-top:15px;
+text-align:center;
+font-size:14px;
+}
+
+.extra-links a{
+color:#ffd84d;
+text-decoration:none;
+font-weight:500;
+}
+
+.message{
+margin-top:15px;
+text-align:center;
+font-size:14px;
+}
+
+.success{
+color:#90ee90;
+}
+
+.error{
+color:#ff8080;
+}
+
+@media(max-width:600px){
+.login-card{
+width:90%;
+padding:35px;
+}
+.slide-track img{
+width:350px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-slider">
+  <div class="slide-track">
+    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb">
+    <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a">
+    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb">
+    <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a">
+    <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a">
+    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb">
+    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb">
+    <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a">
+  </div>
+</div>
+
+<div class="overlay"></div>
+
+<div class="login-card">
+  <h2>🍨 FrostAI Login</h2>
+
+  <form id="loginForm">
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter your password" required>
+    </div>
+
+    <button type="submit" class="login-btn">Login</button>
+
+    <div class="message" id="message"></div>
+
+    <div class="extra-links">
+      <p>Don't have an account? <a href="/registerpage">Register</a></p>
+    </div>
+  </form>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const messageBox = document.getElementById("message");
+
+    messageBox.innerHTML = "Logging in...";
+
+    try {
+        const response = await fetch("/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if(response.ok){
+            messageBox.className = "message success";
+            messageBox.innerHTML = "Login successful! Redirecting...";
+            setTimeout(() => {
+                window.location.href = "/mood";
+            }, 1500);
+        } else {
+            messageBox.className = "message error";
+            messageBox.innerHTML = data.message;
+        }
+
+    } catch (error){
+        messageBox.className = "message error";
+        messageBox.innerHTML = "Server error. Please try again.";
+    }
+});
+</script>
+
+</body>
+</html>

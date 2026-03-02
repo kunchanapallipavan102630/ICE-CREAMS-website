@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrostAI - Smart Ice Cream</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:white;
+color:#2d2d2d;
+overflow-x:hidden;
+position:relative;
+}
+
+/* Soft Lighting Effects */
+body::before{
+content:"";
+position:absolute;
+width:450px;
+height:450px;
+background:#ffd84d;
+border-radius:50%;
+filter:blur(150px);
+top:-150px;
+left:-150px;
+z-index:-1;
+}
+
+body::after{
+content:"";
+position:absolute;
+width:450px;
+height:450px;
+background:#a855f7;
+border-radius:50%;
+filter:160px;
+filter:blur(160px);
+bottom:-150px;
+right:-150px;
+z-index:-1;
+}
+
+/* Navbar */
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 8%;
+}
+
+.logo{
+font-size:24px;
+font-weight:700;
+color:#a855f7;
+}
+
+nav a{
+margin-left:30px;
+text-decoration:none;
+color:#444;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#a855f7;
+}
+
+/* Hero Section */
+.hero{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:80px 8%;
+min-height:85vh;
+}
+
+.hero-text{
+max-width:500px;
+}
+
+.hero-text h1{
+font-size:48px;
+margin-bottom:20px;
+line-height:1.2;
+}
+
+.hero-text span{
+color:#a855f7;
+}
+
+.hero-text p{
+font-size:18px;
+margin-bottom:30px;
+color:#555;
+}
+
+.btn{
+display:inline-block;
+padding:14px 32px;
+border-radius:40px;
+background:linear-gradient(45deg,#ffd84d,#a855f7);
+color:white;
+text-decoration:none;
+font-weight:600;
+transition:0.3s;
+box-shadow:0 8px 20px rgba(168,85,247,0.3);
+}
+
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 30px rgba(168,85,247,0.5);
+}
+
+/* SLIDER */
+.slider {
+  width: 420px;
+  overflow: hidden;
+}
+
+.slide-track {
+  display: flex;
+  width: calc(270px * 8);
+  animation: scroll 25s linear infinite;
+}
+
+.slide-track img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-right: 20px;
+  box-shadow: 0 10px 25px rgba(168,85,247,0.3);
+  transition:0.3s;
+}
+
+.slide-track img:hover{
+transform:scale(1.08);
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Flavor Section */
+.flavors{
+padding:60px 8%;
+text-align:center;
+}
+
+.flavors h2{
+font-size:32px;
+margin-bottom:40px;
+color:#a855f7;
+}
+
+.cards{
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+width:220px;
+box-shadow:0 10px 30px rgba(0,0,0,0.05);
+transition:0.3s;
+cursor:pointer;
+border:2px solid transparent;
+}
+
+.card:hover{
+transform:translateY(-12px);
+border:2px solid #a855f7;
+box-shadow:0 15px 35px rgba(168,85,247,0.2);
+}
+
+/* Footer */
+footer{
+text-align:center;
+padding:25px;
+margin-top:60px;
+font-size:14px;
+color:#666;
+}
+
+/* Responsive */
+@media(max-width:900px){
+.hero{
+flex-direction:column;
+text-align:center;
+}
+
+.slider{
+margin-top:40px;
+width:100%;
+}
+
+.slide-track img{
+width:200px;
+height:200px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h2 class="logo">🍨 FrostAI</h2>
+<nav>
+<a href="/">Home</a>
+<a href="/mood">Mood</a>
+<a href="/loginpage">Login</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-text">
+<h1>Ice Cream That <span>Understands You</span></h1>
+<p>AI-powered flavor recommendation based on your emotions. Discover your perfect scoop.</p>
+<a href="#" class="btn">Find My Flavor</a>
+</div>
+
+<div class="slider">
+  <div class="slide-track">
+    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb">
+    <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a">
+    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb">
+    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb">
+    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb">
+    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb">
+    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb">
+    <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a">
+  </div>
+</div>
+
+</section>
+
+<section class="flavors">
+<h2>Popular Flavors</h2>
+
+<div class="cards">
+<div class="card">🍫 Chocolate Therapy</div>
+<div class="card">🥭 Mango Delight</div>
+<div class="card">🌿 Mint Blast</div>
+<div class="card">🍓 Strawberry Surprise</div>
+</div>
+
+</section>
+
+<footer>
+© 2026 FrostAI | Hackathon Project
+</footer>
+
+</body>
+</html>

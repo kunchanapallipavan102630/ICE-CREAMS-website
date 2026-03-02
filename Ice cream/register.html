@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - FrostAI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd84d,#a855f7);
+}
+
+.register-card{
+background:white;
+padding:50px;
+border-radius:25px;
+width:380px;
+box-shadow:0 20px 50px rgba(0,0,0,0.3);
+text-align:center;
+}
+
+.register-card h2{
+margin-bottom:25px;
+}
+
+.input-group{
+margin-bottom:20px;
+text-align:left;
+}
+
+.input-group label{
+display:block;
+margin-bottom:6px;
+font-size:14px;
+}
+
+.input-group input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #ddd;
+outline:none;
+}
+
+.register-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#ffd84d,#a855f7);
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+.message{
+margin-top:15px;
+font-size:14px;
+}
+
+.success{
+color:green;
+}
+
+.error{
+color:red;
+}
+
+.extra-links{
+margin-top:15px;
+font-size:14px;
+}
+
+.extra-links a{
+color:#a855f7;
+text-decoration:none;
+font-weight:500;
+}
+</style>
+</head>
+
+<body>
+
+<div class="register-card">
+  <h2>🍨 Create Account</h2>
+
+  <form id="registerForm">
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="email" required>
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="password" required>
+    </div>
+
+    <button type="submit" class="register-btn">Register</button>
+
+    <div class="message" id="message"></div>
+
+    <div class="extra-links">
+      <p>Already have an account? <a href="/loginpage">Login</a></p>
+    </div>
+  </form>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const messageBox = document.getElementById("message");
+
+    messageBox.innerHTML = "Registering...";
+
+    const response = await fetch("/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email, password })
+    });
+
+    const data = await response.json();
+
+    if(response.ok){
+        messageBox.className = "message success";
+        messageBox.innerHTML = "Registration successful! Redirecting to login...";
+        setTimeout(() => {
+            window.location.href = "/loginpage";
+        }, 1500);
+    } else {
+        messageBox.className = "message error";
+        messageBox.innerHTML = data.message;
+    }
+});
+</script>
+
+</body>
+</html>
